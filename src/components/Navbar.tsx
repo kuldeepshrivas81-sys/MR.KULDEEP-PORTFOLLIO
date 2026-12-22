@@ -16,6 +16,7 @@ const NAV_LINKS = [
 export default function Navbar({ onStartProject }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -37,12 +38,25 @@ export default function Navbar({ onStartProject }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:px-10">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Brand avatar + wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-zinc-100 whitespace-nowrap shrink-0 transition-colors hover:text-[#F2B705]"
+          className="group flex items-center gap-2.5 whitespace-nowrap shrink-0"
         >
-          {OWNER.brand}
+          {!avatarFailed && (
+            <span className="h-9 w-9 overflow-hidden rounded-full border border-[#F2B705]/70 bg-gradient-to-b from-zinc-800 to-zinc-950 shrink-0 transition-colors group-hover:border-[#F2B705]">
+              <img
+                src={OWNER.avatarUrl}
+                alt={OWNER.fullName}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="h-full w-full object-cover object-top scale-110"
+              />
+            </span>
+          )}
+          <span className="font-display text-lg font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-[#F2B705]">
+            {OWNER.brand}
+          </span>
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}

@@ -50,6 +50,7 @@ export interface ProcessStep {
 
 export const OWNER = {
   brand: 'Kuldeep Shrivas',
+  avatarUrl: '/assets/aistudio/KULDEEP_transparent_image_f9b0466f.png',
   businessName: 'Solvify Digital & Marketing',
   fullName: 'Mr. Kuldeep Shrivas',
   role: 'Websites · Video Ads · Social Creatives',
