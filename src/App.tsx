@@ -153,7 +153,7 @@ export default function App() {
 
             {/* Right full-height visual container */}
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[220px] sm:min-h-[300px] overflow-hidden rounded-2xl border-2 border-orange-500/80 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
+              <div className="relative h-full min-h-[220px] sm:min-h-[300px] overflow-hidden rounded-2xl border-2 border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
                 {!heroImgFailed ? (
                   <>
                     <img

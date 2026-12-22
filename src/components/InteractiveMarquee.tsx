@@ -81,35 +81,47 @@ export default function InteractiveMarquee({ phrases }: InteractiveMarqueeProps)
   };
 
   return (
-    <div
-      role="region"
-      aria-label="Services scrolling strip — drag or swipe left and right"
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
-      className="overflow-hidden border-y border-zinc-800/90 bg-[#08080a] py-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
-    >
-      <div ref={trackRef} className="flex w-max will-change-transform">
-        {[0, 1, 2].map((dup) => (
-          <div
-            key={dup}
-            ref={dup === 0 ? firstSetRef : undefined}
-            className="flex shrink-0 items-center gap-7 pr-7"
-          >
-            {phrases.map((phrase) => (
-              <span
-                key={`${dup}-${phrase}`}
-                className="flex items-center gap-7 whitespace-nowrap font-serif text-sm sm:text-base italic tracking-wide text-zinc-300"
-              >
-                <span>{phrase}</span>
-                <span className="text-[#F2B705]" aria-hidden="true">
-                  ·
+    <div className="bg-[#08080a]">
+      {/* Top animated line: Left to Right */}
+      <div aria-hidden="true" className="marquee-border-track">
+        <span className="marquee-beam-ltr" />
+      </div>
+
+      <div
+        role="region"
+        aria-label="Services scrolling strip — drag or swipe left and right"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        className="overflow-hidden py-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
+      >
+        <div ref={trackRef} className="flex w-max will-change-transform">
+          {[0, 1, 2].map((dup) => (
+            <div
+              key={dup}
+              ref={dup === 0 ? firstSetRef : undefined}
+              className="flex shrink-0 items-center gap-7 pr-7"
+            >
+              {phrases.map((phrase) => (
+                <span
+                  key={`${dup}-${phrase}`}
+                  className="flex items-center gap-7 whitespace-nowrap font-serif text-sm sm:text-base italic tracking-wide text-zinc-300"
+                >
+                  <span>{phrase}</span>
+                  <span className="text-[#F2B705]" aria-hidden="true">
+                    ·
+                  </span>
                 </span>
-              </span>
-            ))}
-          </div>
-        ))}
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom animated line: Right to Left */}
+      <div aria-hidden="true" className="marquee-border-track">
+        <span className="marquee-beam-rtl" />
       </div>
     </div>
   );
