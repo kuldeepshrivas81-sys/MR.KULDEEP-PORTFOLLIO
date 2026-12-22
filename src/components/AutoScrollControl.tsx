@@ -179,12 +179,12 @@ export default function AutoScrollControl({ suspended = false }: AutoScrollContr
     : 'Stop Auto Scroll';
 
   return (
-    <div className="fixed right-4 bottom-4 z-30 sm:right-6 sm:bottom-6">
+    <div className="fixed right-3 bottom-3 z-30 sm:right-6 sm:bottom-6">
       <button
         type="button"
         onClick={handleToggle}
         aria-pressed={!userStopped}
-        className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-semibold shadow-lg backdrop-blur-md transition-all duration-150 cursor-pointer whitespace-nowrap ${
+        className={`inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-full border-2 px-3.5 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold shadow-lg backdrop-blur-md transition-all duration-150 cursor-pointer whitespace-nowrap ${
           userStopped
             ? 'border-zinc-700 bg-[#0F0F11]/95 text-zinc-200 hover:border-[#F2B705] hover:text-[#F2B705]'
             : 'border-[#F2B705] bg-[#0F0F11]/95 text-[#F2B705] hover:bg-[#F2B705] hover:text-[#050505]'

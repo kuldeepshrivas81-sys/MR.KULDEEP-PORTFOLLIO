@@ -72,14 +72,14 @@ export default function Navbar({ onStartProject }: NavbarProps) {
           : 'bg-[#141821] border-zinc-700/70 shadow-[0_4px_18px_rgba(0,0,0,0.3)]'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        {/* Zone 1: Avatar + Kuldeep Shrivas with orbiting animated outline */}
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2.5 px-3 py-2 sm:gap-4 sm:px-6 lg:px-10">
+        {/* Zone 1: Avatar + Kuldeep Shrivas + Owner subtitle inside orbiting outline */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 whitespace-nowrap shrink-0"
+          className="group flex min-w-0 items-center gap-2 sm:gap-2.5 shrink-0"
         >
           {!avatarFailed && (
-            <span className="h-9 w-9 overflow-hidden rounded-full border-2 border-[#F2B705]/80 bg-zinc-900 shrink-0 transition-colors group-hover:border-[#F2B705]">
+            <span className="h-9 w-9 overflow-hidden rounded-full border-2 border-[#F2B705]/80 bg-zinc-900 shrink-0 transition-colors group-hover:border-[#F2B705] sm:h-10 sm:w-10">
               <img
                 src={OWNER.avatarUrl}
                 alt={OWNER.fullName}
@@ -90,17 +90,23 @@ export default function Navbar({ onStartProject }: NavbarProps) {
             </span>
           )}
 
-          <span className="orbit-ring inline-flex shrink-0">
-            <span className="relative z-10 inline-flex items-center rounded-[0.52rem] bg-[#141821] px-3 py-1 font-display text-sm font-semibold tracking-tight text-zinc-100 sm:text-base transition-colors group-hover:text-[#F2B705]">
-              {OWNER.brand}
+          <span className="orbit-ring inline-flex max-w-[205px] sm:max-w-none shrink-0">
+            <span className="relative z-10 flex flex-col justify-center rounded-[0.52rem] bg-[#141821] px-2.5 py-1 sm:px-3.5 sm:py-1.5">
+              <span className="font-display text-sm font-semibold leading-tight tracking-tight text-zinc-100 whitespace-nowrap transition-colors group-hover:text-[#F2B705] sm:text-base">
+                {OWNER.brand}
+              </span>
+              <span className="mt-0.5 text-[9.5px] font-medium leading-tight tracking-[0.01em] text-zinc-300 sm:text-[10px] whitespace-nowrap">
+                <span className="sm:hidden">Owner · (SDM) Solvify Digital</span>
+                <span className="hidden sm:inline">Owner of (SDM) Solvify Digital &amp; Marketing</span>
+              </span>
             </span>
           </span>
         </a>
 
-        {/* Zone 2: 4 concise single-line nav links with bold border highlight on active/selected menu */}
+        {/* Zone 2: 4 concise single-line nav links (shows from lg: to prevent tablet crowding) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-2 text-sm font-medium"
+          className="hidden lg:flex items-center gap-2 text-sm font-medium"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -123,18 +129,18 @@ export default function Navbar({ onStartProject }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Scroll Watch Dial + Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Scroll-synced Watch Dial (hand rotates & ring fills as you scroll down) */}
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             title={`Scroll progress ${pct}% — Click to scroll top`}
             aria-label={`Page scroll progress ${pct} percent. Click to return to top.`}
-            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0d1017] transition-transform duration-150 hover:scale-105 cursor-pointer shrink-0"
+            className="group relative inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#0d1017] transition-transform duration-150 hover:scale-105 cursor-pointer shrink-0"
           >
             <svg
               viewBox="0 0 34 34"
-              className="h-9 w-9"
+              className="h-full w-full"
               aria-hidden="true"
             >
               {/* Soft expanding inner dial fill */}
@@ -210,16 +216,21 @@ export default function Navbar({ onStartProject }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-600 text-zinc-100 md:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-zinc-600 text-zinc-100 lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-zinc-700 bg-[#141821] px-6 py-5 md:hidden">
+        <div className="border-t border-zinc-700 bg-[#141821] px-4 py-5 sm:px-6 lg:hidden">
+          <div className="mb-3 border-b border-zinc-800 pb-3 sm:hidden">
+            <p className="text-[11px] font-medium text-zinc-300">
+              Owner of (SDM) Solvify Digital &amp; Marketing
+            </p>
+          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2.5">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;

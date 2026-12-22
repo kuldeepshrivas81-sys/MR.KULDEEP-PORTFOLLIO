@@ -106,7 +106,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#050505] text-zinc-100">
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#050505] text-zinc-100">
       <Navbar onStartProject={() => scrollToContact()} />
 
       <main>
@@ -120,8 +120,8 @@ export default function App() {
               </p>
 
               <h1
-                className="mt-4 font-display font-semibold tracking-tight text-zinc-100 leading-[1.05]"
-                style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
+                className="mt-4 font-display font-semibold tracking-tight text-zinc-100 leading-[1.06]"
+                style={{ fontSize: 'clamp(1.95rem, 4.4vw, 3.85rem)' }}
               >
                 Websites, video ads &amp; social posts built to sell.
               </h1>
@@ -152,7 +152,7 @@ export default function App() {
 
             {/* Right full-height visual container */}
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl border-2 border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
+              <div className="relative h-full min-h-[220px] sm:min-h-[300px] overflow-hidden rounded-2xl border-2 border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
                 {!heroImgFailed ? (
                   <>
                     <img
@@ -414,7 +414,7 @@ export default function App() {
                         {service.title}
                       </h3>
                     </div>
-                    <p className="mt-2 pl-9 font-serif text-base italic text-zinc-400">
+                    <p className="mt-2 pl-0 sm:pl-9 font-serif text-base italic text-zinc-400">
                       {service.editorialTag}
                     </p>
                   </div>

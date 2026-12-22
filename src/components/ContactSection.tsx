@@ -192,10 +192,10 @@ export default function ContactSection({
                 <div className="mt-1.5 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${OWNER.email}`}
-                    className="inline-flex items-center gap-2 text-base font-medium text-zinc-100 transition-colors hover:text-[#F2B705]"
+                    className="inline-flex min-w-0 items-center gap-2 text-sm sm:text-base font-medium text-zinc-100 transition-colors hover:text-[#F2B705]"
                   >
-                    <Mail className="h-4 w-4 text-[#F2B705]" />
-                    <span>{OWNER.email}</span>
+                    <Mail className="h-4 w-4 shrink-0 text-[#F2B705]" />
+                    <span className="break-all">{OWNER.email}</span>
                   </a>
                   <button
                     type="button"

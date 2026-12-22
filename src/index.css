@@ -11,11 +11,13 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: #050505;
     color: #f4f4f5;
     font-family: var(--font-sans);
     scroll-padding-top: 84px;
+    overflow-x: clip;
   }
 
   h1,
