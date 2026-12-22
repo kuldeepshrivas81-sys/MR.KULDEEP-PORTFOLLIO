@@ -127,7 +127,7 @@ export default function VideoShowcaseSection({
 
         {/* Featured 16:9 Widescreen Video (~30% more compact) */}
         {featuredWide && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border border-zinc-800/90 bg-[#0F0F11]">
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]">
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="md:col-span-7 border-b border-zinc-800/80 md:border-b-0 md:border-r">
                 <InlineYouTubePlayer
@@ -185,7 +185,7 @@ export default function VideoShowcaseSection({
             {shortVideos.map((video, idx) => (
               <article
                 key={video.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-[#0F0F11] transition-colors duration-200 hover:border-zinc-600"
+                className="flex flex-col overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]"
               >
                 <InlineYouTubePlayer
                   video={video}

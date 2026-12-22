@@ -1,4 +1,4 @@
-export type WorkCategory = 'websites' | 'video-ads' | 'social-posts';
+export type WorkCategory = 'websites' | 'video-ads' | 'social-posts' | 'thumbnails';
 
 export interface ProjectItem {
   id: string;
@@ -317,6 +317,56 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Hindi motivational quote social media post featuring 3D illustrated character in armchair',
     imageFit: 'contain',
     imageBg: 'bg-[#090807]',
+  },
+  {
+    id: 'yt-thumb-digital-marketing',
+    title: 'Digital Marketing Truth Thumbnail',
+    category: 'thumbnails',
+    categoryLabel: 'Thumbnails',
+    projectType: 'Completed Work',
+    year: '2026',
+    summary:
+      'High-CTR YouTube thumbnail crafted for marketing and educational creators, pairing expressive reaction framing with bold red/black contrast bars and sharp headline legibility.',
+    challenge:
+      'Viewers decide whether to click in less than a second. Strong visual contrast, clear emotion, and oversized type make the title readable even at small mobile sizes.',
+    deliverables: [
+      '1280×720 High-CTR YouTube Thumbnail',
+      'Subject Cutout & Color Contrast Grading',
+      'Bold Headline & Subscribe Visual Accents',
+      'Mobile Feed Readability Check',
+    ],
+    formatSpec: '16:9 YouTube Thumbnail · PNG',
+    turnaround: '1 Day',
+    imageUrl: '/assets/aistudio/1_eeca2041.png',
+    imageAlt: 'Digital Marketing Shocking Truth Revealed YouTube thumbnail design',
+    imageFit: 'contain',
+    imagePosition: 'object-center',
+    imageBg: 'bg-white',
+  },
+  {
+    id: 'yt-thumb-top-10-earning',
+    title: 'Top 10 Earning Moments Thumbnail',
+    category: 'thumbnails',
+    categoryLabel: 'Thumbnails',
+    projectType: 'Completed Work',
+    year: '2026',
+    summary:
+      'Vibrant yellow-and-red YouTube thumbnail designed for finance, earning, and listicle channels using bright comic burst framing, clean growth graphics, and expressive portrait focus.',
+    challenge:
+      'Finance and top-10 videos compete intensely in suggested feeds. High-energy color blocking and clean visual hierarchy immediately draw attention to the core hook.',
+    deliverables: [
+      '1280×720 High-CTR YouTube Thumbnail',
+      'Expressive Portrait Lighting & Rim Glow',
+      'Custom Coin Stack & Icon Composition',
+      'Ready-to-Upload High Resolution Export',
+    ],
+    formatSpec: '16:9 YouTube Thumbnail · PNG',
+    turnaround: '1 Day',
+    imageUrl: '/assets/aistudio/2_c5bd7a48.png',
+    imageAlt: 'Top 10 Earning Shocking Moments YouTube thumbnail design',
+    imageFit: 'contain',
+    imagePosition: 'object-center',
+    imageBg: 'bg-[#f4c425]',
   },
   {
     id: 'noir-identity-posts',

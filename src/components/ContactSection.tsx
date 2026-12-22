@@ -24,6 +24,7 @@ const SERVICE_OPTIONS: { value: InquiryServiceOption; label: string }[] = [
   { value: 'websites', label: 'Website Design' },
   { value: 'video-ads', label: 'Video Ads & Reels' },
   { value: 'social-posts', label: 'Social Media Posts' },
+  { value: 'thumbnails', label: 'YT Thumbnails' },
   { value: 'full-package', label: 'Complete Package' },
 ];
 

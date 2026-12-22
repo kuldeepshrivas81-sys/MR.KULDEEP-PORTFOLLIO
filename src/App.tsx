@@ -21,12 +21,13 @@ import {
   YOUTUBE_VIDEOS,
 } from './data/portfolioData';
 
-type FilterTab = 'all' | 'websites' | 'social-posts';
+type FilterTab = 'all' | 'websites' | 'social-posts' | 'thumbnails';
 
 const FILTER_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All Work' },
   { id: 'websites', label: 'Websites' },
   { id: 'social-posts', label: 'Social Posts' },
+  { id: 'thumbnails', label: 'YT Thumbnails' },
 ];
 
 const MARQUEE_PHRASES = [
@@ -150,7 +151,7 @@ export default function App() {
 
             {/* Right full-height visual container */}
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto">
+              <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl border-2 border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
                 {!heroImgFailed ? (
                   <>
                     <img
@@ -246,7 +247,7 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Filter portfolio work"
-              className="flex flex-wrap items-center gap-1 rounded-xl border border-zinc-800 bg-[#0F0F11] p-1"
+              className="flex flex-wrap items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#0F0F11] p-1"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab.id;
@@ -257,10 +258,10 @@ export default function App() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(tab.id)}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                    className={`rounded-lg border-2 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? 'bg-[#F2B705] text-[#050505] font-semibold'
-                        : 'text-zinc-400 hover:text-zinc-100'
+                        ? 'border-[#F2B705] bg-[#F2B705]/12 text-[#F2B705] font-semibold'
+                        : 'border-transparent text-zinc-400 hover:border-zinc-700 hover:text-zinc-100'
                     }`}
                   >
                     {tab.label}
@@ -269,7 +270,7 @@ export default function App() {
               })}
               <a
                 href="#videos"
-                className="rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-400 whitespace-nowrap shrink-0 transition-colors hover:text-[#F2B705]"
+                className="rounded-lg border-2 border-transparent px-3.5 py-1.5 text-xs font-medium text-zinc-400 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-700 hover:text-[#F2B705]"
               >
                 Video Ads ↓
               </a>
@@ -325,6 +326,30 @@ export default function App() {
                     ))}
                 </div>
               </div>
+
+              {/* Row 3: YouTube Thumbnails */}
+              <div>
+                <div className="mb-4 flex items-baseline justify-between">
+                  <h3 className="font-display text-base font-semibold text-zinc-200">
+                    YouTube Thumbnails
+                  </h3>
+                  <span className="text-xs tabular-nums text-zinc-500">
+                    {filteredProjects.filter((p) => p.category === 'thumbnails').length} designs
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-2xl">
+                  {filteredProjects
+                    .filter((p) => p.category === 'thumbnails')
+                    .map((project) => (
+                      <WorkCard
+                        key={project.id}
+                        project={project}
+                        onSelect={setActiveProject}
+                        aspectClass="aspect-video"
+                      />
+                    ))}
+                </div>
+              </div>
             </div>
           ) : (
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -333,7 +358,13 @@ export default function App() {
                   key={project.id}
                   project={project}
                   onSelect={setActiveProject}
-                  aspectClass={activeFilter === 'social-posts' ? 'aspect-square' : 'aspect-[16/10]'}
+                  aspectClass={
+                    activeFilter === 'social-posts'
+                      ? 'aspect-square'
+                      : activeFilter === 'thumbnails'
+                      ? 'aspect-video'
+                      : 'aspect-[16/10]'
+                  }
                 />
               ))}
             </div>
