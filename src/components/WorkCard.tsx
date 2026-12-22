@@ -85,7 +85,7 @@ export default function WorkCard({ project, onSelect, isWide = false }: WorkCard
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0F0F11] transition-colors duration-200 hover:border-zinc-600 ${
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0F0F11] transition-colors duration-200 hover:border-zinc-600 ${
         isWide ? 'md:col-span-2 md:row-span-2' : 'col-span-1'
       }`}
     >
@@ -97,8 +97,8 @@ export default function WorkCard({ project, onSelect, isWide = false }: WorkCard
       >
         {/* Media Frame */}
         <div
-          className={`relative w-full overflow-hidden bg-[#141416] ${
-            isWide ? 'aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[380px]' : 'aspect-[4/3]'
+          className={`relative w-full overflow-hidden ${project.imageBg ?? 'bg-[#141416]'} ${
+            isWide ? 'aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[380px]' : 'aspect-[16/10] flex-1'
           }`}
         >
           {project.customMockup === 'rentspace' ? (
@@ -108,17 +108,22 @@ export default function WorkCard({ project, onSelect, isWide = false }: WorkCard
               <img
                 src={project.imageUrl}
                 alt={project.imageAlt}
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
-                className={`h-full w-full object-cover ${
+                className={`h-full w-full ${
+                  project.imageFit === 'contain' ? 'object-contain p-2 sm:p-3' : 'object-cover'
+                } ${
                   project.imagePosition ?? 'object-center'
                 } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
               />
-              {/* Subtle measured scrim for legibility on video affordance */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent"
-              />
+              {/* Subtle measured scrim only on cover photography */}
+              {project.imageFit !== 'contain' && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-transparent"
+                />
+              )}
             </>
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 to-[#0a0a0c] p-6 text-center">

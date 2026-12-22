@@ -15,9 +15,20 @@ export interface ProjectItem {
   imageUrl?: string;
   imageAlt: string;
   imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
+  imageBg?: string;
   featured?: boolean;
   /** Used when rendering the bespoke typographic/UI showcase card */
   customMockup?: 'rentspace';
+}
+
+export interface YouTubeVideoItem {
+  id: string;
+  title: string;
+  format: 'short' | 'wide';
+  formatLabel: string;
+  tag: string;
+  url: string;
 }
 
 export interface ServiceItem {
@@ -39,9 +50,16 @@ export interface ProcessStep {
 
 export const OWNER = {
   brand: 'Kuldeep Shrivas',
+  businessName: 'Solvify Digital & Marketing',
   fullName: 'Mr. Kuldeep Shrivas',
   role: 'Websites · Video Ads · Social Creatives',
-  email: 'kuldeepshrivas81@gmail.com',
+  phone: '+91 8649980104',
+  phoneHref: 'tel:+918649980104',
+  whatsappHref: 'https://wa.me/918649980104',
+  email: 'support@rentlohub.com',
+  secondaryEmail: 'kuldeepshrivas81@gmail.com',
+  website: 'www.rentlohub.com',
+  websiteHref: 'https://www.rentlohub.com',
   availability: 'Available for select projects',
   responseWindow: 'Replies within 24 hours',
 };
@@ -51,51 +69,205 @@ export const HERO_IMAGE = {
   alt: 'Dark creative director studio desk with cinema camera and calibrated display showing web layout design',
 };
 
+export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
+  {
+    id: 'bKE4bU0nLcc',
+    title: 'Brand Ads Video',
+    format: 'wide',
+    formatLabel: '16:9 Widescreen',
+    tag: 'Commercial Brand Ad',
+    url: 'https://youtu.be/bKE4bU0nLcc',
+  },
+  {
+    id: '7Z2B17Blbj0',
+    title: 'School Promotion Ads Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Education Promo',
+    url: 'https://youtube.com/shorts/7Z2B17Blbj0',
+  },
+  {
+    id: '3B-7T72KJCQ',
+    title: 'Brands Promotion Ads Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Brand Promotion',
+    url: 'https://youtube.com/shorts/3B-7T72KJCQ',
+  },
+  {
+    id: 'NVOVdtXIujc',
+    title: 'Promotion Ads Video for Business',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Business Promo',
+    url: 'https://youtube.com/shorts/NVOVdtXIujc',
+  },
+  {
+    id: 'JpfcbJAd7M0',
+    title: 'Digital Marketing Company Ads',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Agency Ad Reel',
+    url: 'https://youtube.com/shorts/JpfcbJAd7M0',
+  },
+  {
+    id: 'xPDd5w0TBs8',
+    title: 'Brand Promotion Ads Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Product Ad Cut',
+    url: 'https://youtube.com/shorts/xPDd5w0TBs8',
+  },
+  {
+    id: 'a8f92xEnklI',
+    title: 'Business Ads Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Local Business Ad',
+    url: 'https://youtube.com/shorts/a8f92xEnklI',
+  },
+  {
+    id: 'FUPYEd_g1Nw',
+    title: 'A to Z Alphabets Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Educational Short',
+    url: 'https://youtube.com/shorts/FUPYEd_g1Nw',
+  },
+  {
+    id: 'w_SRDCVSwuU',
+    title: 'Ads Video',
+    format: 'short',
+    formatLabel: '9:16 Short',
+    tag: 'Social Reel Ad',
+    url: 'https://youtube.com/shorts/w_SRDCVSwuU',
+  },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'monolith-architects',
-    title: 'Monolith Architects',
+    id: 'rentmyspace-marketplace',
+    title: 'RentMySpace Rental Marketplace',
     category: 'websites',
     categoryLabel: 'Websites',
-    projectType: 'Studio Concept',
+    projectType: 'Completed Work',
     year: '2026',
     summary:
-      'Editorial portfolio and residential inquiry website crafted for a modern architectural practice, balancing full-bleed property photography with crisp navigation and mobile-ready performance.',
+      'Full-featured room, shop, home, and office rental platform with location search, photo listings, mobile app view, and dedicated Owner, Tenant, and Admin dashboards.',
     challenge:
-      'Architects and builders need potential clients to feel the quality of a space within seconds. This build pairs uncluttered grid pacing with direct consultation booking.',
+      'Local tenants and property owners need an effortless way to post rooms or shops with photos, track bookings, and connect directly—without complex portals.',
     deliverables: [
-      'Responsive Desktop & Mobile Design',
-      'Project Gallery & Case Study Layouts',
-      'Lead Inquiry Flow',
-      'SEO-Ready Page Structure',
+      'Property Browse & Search Platform',
+      'Owner, Tenant & Admin Dashboards',
+      'Mobile-First Listing Interface',
+      'UPI / Card Payment Integration Ready',
     ],
-    formatSpec: 'React · Responsive Web · 16:9 Showcase',
-    turnaround: '2–3 Weeks',
-    imageUrl: '/src/assets/images/work_web_architecture_1797940841329.jpg',
-    imageAlt: 'Laptop displaying the Monolith Architects minimalist villa website on dark stone',
+    formatSpec: 'Web Marketplace · Mobile & Desktop',
+    turnaround: '3–4 Weeks',
+    imageUrl: '/assets/aistudio/RentMySpace_Rental_Marketplace_Showcase_21f0ff55_21f0ff55.png',
+    imageAlt: 'RentMySpace Rental Marketplace showcase featuring home page, mobile app, and owner, tenant, and admin dashboards',
+    imageFit: 'contain',
+    imageBg: 'bg-[#0b1120]',
     featured: true,
   },
   {
-    id: 'velvet-espresso-spot',
-    title: 'Velvet Roast Espresso Launch',
-    category: 'video-ads',
-    categoryLabel: 'Video Ads',
-    projectType: 'Commercial Ad Cut',
+    id: 'apexdev-studio-website',
+    title: 'ApexDev Studio Website',
+    category: 'websites',
+    categoryLabel: 'Websites',
+    projectType: 'Completed Work',
     year: '2026',
     summary:
-      'High-contrast product promo cut designed to stop the scroll on Instagram Reels and YouTube Shorts, pairing warm amber lighting with tight rhythmic pacing and sensory sound design.',
+      'Modern dark-mode web agency landing page built to highlight custom development services, tech stack capabilities, and featured client case studies.',
     challenge:
-      'Short-form beverage ads must earn attention in the first two seconds while making the product feel rich and tactile on small phone screens.',
+      'Software agencies need immediate technical credibility and a crisp conversion flow for startups seeking web apps and product builds.',
     deliverables: [
-      '30s Hero Commercial Cut',
-      '15s Vertical Reel & Story Edit',
-      'Color Grading & Sound Design',
-      'Hook Variations for Ad Testing',
+      'High-Contrast Dark Hero & Services Grid',
+      'Featured Project Carousel Layout',
+      'Consultation & Project Inquiry CTA',
+      'Responsive Desktop & Mobile Layout',
     ],
-    formatSpec: '4K Master · 9:16 Vertical & 16:9 Wide',
-    turnaround: '5–7 Days',
-    imageUrl: '/src/assets/images/work_video_coffee_1797940841023.jpg',
-    imageAlt: 'Slow-motion espresso pouring into a smoked glass cup with warm amber backlight',
+    formatSpec: 'Business Website · Responsive Web',
+    turnaround: '1–2 Weeks',
+    imageUrl: '/assets/aistudio/WEBSITE_BUILDER_897c375b.png',
+    imageAlt: 'ApexDev Studio dark agency website layout showing hero banner, services, and featured projects',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    imageBg: 'bg-[#12131a]',
+  },
+  {
+    id: 'carefirst-medical-center',
+    title: 'CareFirst Medical Center',
+    category: 'websites',
+    categoryLabel: 'Websites',
+    projectType: 'Completed Work',
+    year: '2026',
+    summary:
+      'Clean, trustworthy hospital and clinic website featuring quick appointment booking, medical specialties directory, emergency contact strip, and doctor profiles.',
+    challenge:
+      'Patients visiting a healthcare website need calm clarity and immediate access to emergency numbers, specialties, and doctor booking.',
+    deliverables: [
+      'Emergency Hotline & Booking Header',
+      'Medical Specialties & Care Directory',
+      'Doctor Profiles & Trust Sections',
+      'Mobile-Friendly Appointment Flow',
+    ],
+    formatSpec: 'Healthcare Website · Patient Booking UI',
+    turnaround: '2–3 Weeks',
+    imageUrl: '/assets/aistudio/DOCTOR_789c4df4.png',
+    imageAlt: 'CareFirst Medical Center healthcare website with appointment booking and specialties grid',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    imageBg: 'bg-[#eef4f6]',
+  },
+  {
+    id: 'daily-crumb-bakery',
+    title: 'The Daily Crumb Bakery & Cafe',
+    category: 'websites',
+    categoryLabel: 'Websites',
+    projectType: 'Completed Work',
+    year: '2026',
+    summary:
+      'Warm artisanal food and bakery ordering website showcasing fresh daily menus, online pickup options, product cards with quick add-to-order actions, and brand story.',
+    challenge:
+      'Food brands convert best when photography feels warm and appetizing and customers can browse favorites and order in two clicks.',
+    deliverables: [
+      'Hero Menu & Pickup Ordering Banner',
+      'Daily Favorites Product Grid',
+      'Add-to-Order Shopping Flow',
+      'Mobile-Ready Storefront Design',
+    ],
+    formatSpec: 'Food & Cafe Website · Online Ordering UI',
+    turnaround: '1–2 Weeks',
+    imageUrl: '/assets/aistudio/FAST_FOOD_WEBSITE_15a282f7.png',
+    imageAlt: 'The Daily Crumb artisanal bakery website showing fresh breads, menu favorites, and online ordering',
+    imageFit: 'cover',
+    imagePosition: 'object-center',
+    imageBg: 'bg-[#f4e8da]',
+  },
+  {
+    id: 'solvify-digital-visiting-card',
+    title: 'Solvify Digital Visiting Card',
+    category: 'social-posts',
+    categoryLabel: 'Social Posts',
+    projectType: 'Completed Work',
+    year: '2026',
+    summary:
+      'Branded digital visiting card created for Solvify Digital & Marketing (Kuldeep Shrivas) with portrait framing, direct call/email links, website QR code, and social channels.',
+    challenge:
+      'Modern business owners need a shareable WhatsApp-ready card that puts phone number, website, QR code, and social links in one crisp screen.',
+    deliverables: [
+      'Custom Branded Digital Visiting Card',
+      'Portrait, QR Code & Social Icon Layout',
+      'WhatsApp & Print-Ready Export',
+      'Cohesive Blue & White Brand System',
+    ],
+    formatSpec: 'Digital Card · Print & WhatsApp Ready',
+    turnaround: '2–3 Days',
+    imageUrl: '/assets/aistudio/Digi_Visiting_Card_solvify_rentlohub_3ec79bed.png',
+    imageAlt: 'Solvify Digital & Marketing digital visiting card for Kuldeep Shrivas with phone, email, website, and QR code',
+    imageFit: 'contain',
+    imageBg: 'bg-white',
   },
   {
     id: 'noir-identity-posts',
@@ -120,28 +292,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Overhead studio flat-lay of matte black and gold editorial social campaign prints',
   },
   {
-    id: 'obsidian-gt-film',
-    title: 'Obsidian GT Night Commercial',
-    category: 'video-ads',
-    categoryLabel: 'Video Ads',
-    projectType: 'Automotive Promo',
-    year: '2026',
-    summary:
-      'Moody twilight promotional spot tailored for showrooms, automotive detailers, and high-ticket product launches—built around silhouette lighting, smooth motion curves, and clean title cards.',
-    challenge:
-      'Luxury vehicles and premium services demand restraint rather than noisy transitions. Every frame is timed to let light, form, and copy breathe.',
-    deliverables: [
-      '45s Brand Showcase Edit',
-      '20s Paid Social Performance Cut',
-      'Minimal Kinetic Title Cards',
-      'Exported Web & Social Masters',
-    ],
-    formatSpec: '60fps Timeline · 16:9 & 9:16 Deliverables',
-    turnaround: '7–10 Days',
-    imageUrl: '/src/assets/images/work_video_automotive_1797940842123.jpg',
-    imageAlt: 'Matte charcoal coupe parked in a concrete architectural pavilion at dusk',
-  },
-  {
     id: 'atelier-lookbook-series',
     title: 'Atelier Autumn Lookbook',
     category: 'social-posts',
@@ -163,28 +313,6 @@ export const PROJECTS: ProjectItem[] = [
     imageUrl: '/src/assets/images/work_posts_fashion_1797940842577.jpg',
     imageAlt: 'Editorial fashion campaign portrait in a charcoal wool overcoat against dark backdrop',
     imagePosition: 'object-[58%_18%]',
-  },
-  {
-    id: 'rentspace-portal',
-    title: 'RentSpace Room & Shop Portal',
-    category: 'websites',
-    categoryLabel: 'Websites',
-    projectType: 'Marketplace UI Concept',
-    year: '2026',
-    summary:
-      'Clean property and commercial shop listing interface designed for local landlords and tenants—featuring filterable listings, photo/video media galleries, and one-tap owner contact flows.',
-    challenge:
-      'Local rental sites are often cluttered and confusing on phones. This design simplifies browsing rooms and shops with instant clarity, scannable rent details, and clear listing submission.',
-    deliverables: [
-      'Property Browse & Filter UI',
-      'Listing Upload Workflow (Photo & Video Ready)',
-      'Owner Contact & Inquiry Drawer',
-      'Mobile-First Navigation',
-    ],
-    formatSpec: 'Web App UI · Mobile & Desktop Layouts',
-    turnaround: '3–4 Weeks',
-    imageAlt: 'Interface concept mockup for RentSpace Room and Shop rental listing platform',
-    customMockup: 'rentspace',
   },
 ];
 
@@ -225,11 +353,11 @@ export const SERVICES: ServiceItem[] = [
     title: 'Social Posts & Brand Creatives',
     editorialTag: 'Consistent feed presence',
     description:
-      'Scroll-stopping campaign posters, swipeable educational carousels, festive offer graphics, and cohesive brand identity templates that give your social profile a polished, trustworthy look.',
+      'Scroll-stopping campaign posters, swipeable educational carousels, digital visiting cards, festive offer graphics, and cohesive brand identity templates that give your business a polished, trustworthy look.',
     deliverables: [
       'Monthly Social Media Post Packs',
       'Educational & Promo Carousels',
-      'Festival & Sale Campaign Posters',
+      'Digital Visiting Cards & Posters',
       'YouTube Thumbnails & Cover Art',
     ],
     idealFor: 'Brands, influencers, retail shops, and digital campaigns',

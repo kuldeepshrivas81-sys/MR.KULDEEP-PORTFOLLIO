@@ -166,6 +166,27 @@ export default function ContactSection({
 
             <div className="mt-10 border-t border-zinc-800 pt-8 space-y-5">
               <div>
+                <p className="text-xs text-zinc-500">Phone &amp; WhatsApp</p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-4">
+                  <a
+                    href={OWNER.phoneHref}
+                    className="inline-flex items-center gap-2 text-base font-medium tabular-nums text-zinc-100 transition-colors hover:text-[#F2B705]"
+                  >
+                    <span>{OWNER.phone}</span>
+                  </a>
+                  <a
+                    href={OWNER.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:border-[#F2B705] hover:text-[#F2B705]"
+                  >
+                    <span>WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div>
                 <p className="text-xs text-zinc-500">Direct Email</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-3">
                   <a
@@ -193,6 +214,17 @@ export default function ContactSection({
                     )}
                   </button>
                 </div>
+                <p className="mt-1 text-xs text-zinc-500">
+                  {OWNER.businessName} ·{' '}
+                  <a
+                    href={OWNER.websiteHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-zinc-400 underline-offset-4 hover:text-zinc-200 hover:underline"
+                  >
+                    {OWNER.website}
+                  </a>
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">

@@ -93,45 +93,19 @@ export default function ProjectLightbox({
         {/* Scrollable content */}
         <div className="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12">
           {/* Media Preview */}
-          <div className="relative bg-[#050505] lg:col-span-7 flex items-center justify-center border-b border-zinc-800 lg:border-b-0 lg:border-r">
-            {project.customMockup === 'rentspace' ? (
-              <div className="w-full p-8 sm:p-10">
-                <div className="rounded-2xl border border-zinc-800 bg-[#0f0f12] p-6">
-                  <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                    <span className="font-display text-lg font-semibold text-zinc-100">
-                      RentSpace Portal
-                    </span>
-                    <span className="text-xs text-zinc-400">Room &amp; Shop Marketplace</span>
-                  </div>
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-zinc-800 bg-[#151519] p-4">
-                      <p className="text-xs text-zinc-400">Commercial Space</p>
-                      <p className="mt-1 text-sm font-medium text-zinc-100">Main Market Shop</p>
-                      <p className="mt-3 font-mono text-sm font-semibold text-[#F2B705] tabular-nums">
-                        ₹18,000 / month
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-zinc-800 bg-[#151519] p-4">
-                      <p className="text-xs text-zinc-400">Residential Room</p>
-                      <p className="mt-1 text-sm font-medium text-zinc-100">Furnished 1RK Suite</p>
-                      <p className="mt-3 font-mono text-sm font-semibold text-zinc-100 tabular-nums">
-                        ₹7,500 / month
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-4 rounded-xl border border-zinc-800/80 bg-[#121216] p-4 text-xs text-zinc-400">
-                    Structured for photo galleries, short walkthrough videos, owner login, and direct phone inquiries.
-                  </div>
-                </div>
-              </div>
-            ) : project.imageUrl ? (
+          <div
+            className={`relative flex items-center justify-center border-b border-zinc-800 lg:col-span-7 lg:border-b-0 lg:border-r ${
+              project.imageBg ?? 'bg-[#050505]'
+            }`}
+          >
+            {project.imageUrl ? (
               <img
                 src={project.imageUrl}
                 alt={project.imageAlt}
                 referrerPolicy="no-referrer"
-                className={`max-h-[58vh] w-full object-cover lg:h-full lg:max-h-none ${
-                  project.imagePosition ?? 'object-center'
-                }`}
+                className={`max-h-[62vh] w-full ${
+                  project.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover lg:h-full lg:max-h-none'
+                } ${project.imagePosition ?? 'object-center'}`}
               />
             ) : null}
           </div>

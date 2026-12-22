@@ -8,8 +8,8 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
+  { label: 'Videos', href: '#videos' },
   { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
 ];
 

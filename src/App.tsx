@@ -8,6 +8,7 @@ import { ArrowDownRight, ArrowUpRight, Film } from 'lucide-react';
 import Navbar from './components/Navbar';
 import WorkCard from './components/WorkCard';
 import ProjectLightbox from './components/ProjectLightbox';
+import VideoShowcaseSection from './components/VideoShowcaseSection';
 import ContactSection, { InquiryServiceOption } from './components/ContactSection';
 import {
   HERO_IMAGE,
@@ -17,14 +18,14 @@ import {
   ProjectItem,
   SERVICES,
   WorkCategory,
+  YOUTUBE_VIDEOS,
 } from './data/portfolioData';
 
-type FilterTab = 'all' | WorkCategory;
+type FilterTab = 'all' | 'websites' | 'social-posts';
 
 const FILTER_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All Work' },
   { id: 'websites', label: 'Websites' },
-  { id: 'video-ads', label: 'Video Ads' },
   { id: 'social-posts', label: 'Social Posts' },
 ];
 
@@ -68,7 +69,9 @@ export default function App() {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === 'all') return PROJECTS;
+    if (activeFilter === 'all') {
+      return PROJECTS.filter((project) => project.projectType === 'Completed Work');
+    }
     return PROJECTS.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
 
@@ -235,7 +238,7 @@ export default function App() {
                 Selected Work
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-                Concept &amp; campaign showcases.
+                Real websites &amp; brand creatives.
               </h2>
             </div>
 
@@ -264,24 +267,64 @@ export default function App() {
                   </button>
                 );
               })}
+              <a
+                href="#videos"
+                className="rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-400 whitespace-nowrap shrink-0 transition-colors hover:text-[#F2B705]"
+              >
+                Video Ads ↓
+              </a>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <WorkCard
-                key={project.id}
-                project={project}
-                onSelect={setActiveProject}
-                isWide={activeFilter === 'all' && Boolean(project.featured)}
-              />
-            ))}
-          </div>
+          {activeFilter === 'all' ? (
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {filteredProjects.map((project, idx) => {
+                const spanClass =
+                  idx === 0
+                    ? 'lg:col-span-7'
+                    : idx === 1
+                    ? 'lg:col-span-5'
+                    : 'lg:col-span-4';
+                return (
+                  <div key={project.id} className={`flex ${spanClass}`}>
+                    <div className="w-full">
+                      <WorkCard
+                        project={project}
+                        onSelect={setActiveProject}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div
+              className={`mt-10 grid grid-cols-1 gap-6 ${
+                activeFilter === 'websites'
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {filteredProjects.map((project) => (
+                <WorkCard
+                  key={project.id}
+                  project={project}
+                  onSelect={setActiveProject}
+                />
+              ))}
+            </div>
+          )}
 
           <p className="mt-6 text-xs text-zinc-500">
-            Click any project tile to inspect format specs, deliverables, and creative direction.
+            Click any project tile to open the full-resolution preview, deliverables, and format details.
           </p>
         </section>
+
+        {/* Inline YouTube Video Ads & Reels Showcase */}
+        <VideoShowcaseSection
+          videos={YOUTUBE_VIDEOS}
+          onBookVideoAd={(title) => scrollToContact('video-ads', title)}
+        />
 
         {/* Services & Capabilities — Asymmetric Editorial Rows */}
         <section id="services" className="border-t border-zinc-800/80 bg-[#08080a] py-20 lg:py-28">
@@ -419,11 +462,11 @@ export default function App() {
             <a href="#work" className="hover:text-zinc-100 transition-colors">
               Work
             </a>
+            <a href="#videos" className="hover:text-zinc-100 transition-colors">
+              Videos
+            </a>
             <a href="#services" className="hover:text-zinc-100 transition-colors">
               Services
-            </a>
-            <a href="#process" className="hover:text-zinc-100 transition-colors">
-              Process
             </a>
             <a href="#about" className="hover:text-zinc-100 transition-colors">
               Contact
