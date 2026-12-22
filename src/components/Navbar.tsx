@@ -72,25 +72,25 @@ export default function Navbar({ onStartProject }: NavbarProps) {
           : 'bg-[#141821] border-zinc-700/70 shadow-[0_4px_18px_rgba(0,0,0,0.3)]'
       }`}
     >
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2.5 px-3 py-2 sm:gap-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2.5 px-3 py-1.5 sm:gap-4 sm:px-6 lg:px-10">
         {/* Zone 1: Avatar + Kuldeep Shrivas + Owner subtitle inside orbiting outline */}
         <a
           href="#top"
-          className="group flex min-w-0 items-center gap-2 sm:gap-2.5 shrink-0"
+          className="group flex min-w-0 items-center gap-2.5 sm:gap-3 shrink-0"
         >
           {!avatarFailed && (
-            <span className="h-9 w-9 overflow-hidden rounded-full border-2 border-[#F2B705]/80 bg-zinc-900 shrink-0 transition-colors group-hover:border-[#F2B705] sm:h-10 sm:w-10">
+            <span className="h-11 w-11 overflow-hidden rounded-full border-2 border-[#F2B705]/85 bg-zinc-900 shadow-sm shrink-0 transition-colors group-hover:border-[#F2B705] min-[400px]:h-12 min-[400px]:w-12 sm:h-14 sm:w-14">
               <img
                 src={OWNER.avatarUrl}
                 alt={OWNER.fullName}
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarFailed(true)}
-                className="h-full w-full object-cover object-top scale-110"
+                className="h-full w-full object-cover object-top scale-105"
               />
             </span>
           )}
 
-          <span className="orbit-ring inline-flex max-w-[205px] sm:max-w-none shrink-0">
+          <span className="orbit-ring inline-flex max-w-[180px] min-[400px]:max-w-[215px] sm:max-w-none shrink-0">
             <span className="relative z-10 flex flex-col justify-center rounded-[0.52rem] bg-[#141821] px-2.5 py-1 sm:px-3.5 sm:py-1.5">
               <span className="font-display text-sm font-semibold leading-tight tracking-tight text-zinc-100 whitespace-nowrap transition-colors group-hover:text-[#F2B705] sm:text-base">
                 {OWNER.brand}
