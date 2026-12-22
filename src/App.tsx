@@ -230,15 +230,15 @@ export default function App() {
           </div>
         </div>
 
-        {/* Selected Work — Filterable Bento Grid */}
-        <section id="work" className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="flex flex-col justify-between gap-6 border-b border-zinc-800/80 pb-8 md:flex-row md:items-end">
+        {/* Selected Work — Compact Filterable Showcase */}
+        <section id="work" className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-22">
+          <div className="flex flex-col justify-between gap-5 border-b border-zinc-800/80 pb-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-medium tracking-wide text-zinc-400">
                 Selected Work
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-                Real websites &amp; brand creatives.
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
+                Real websites &amp; social posts.
               </h2>
             </div>
 
@@ -277,39 +277,63 @@ export default function App() {
           </div>
 
           {activeFilter === 'all' ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {filteredProjects.map((project, idx) => {
-                const spanClass =
-                  idx === 0
-                    ? 'lg:col-span-7'
-                    : idx === 1
-                    ? 'lg:col-span-5'
-                    : 'lg:col-span-4';
-                return (
-                  <div key={project.id} className={`flex ${spanClass}`}>
-                    <div className="w-full">
+            <div className="mt-8 space-y-10">
+              {/* Row 1: 4 Websites (~30% more compact in one balanced row) */}
+              <div>
+                <div className="mb-4 flex items-baseline justify-between">
+                  <h3 className="font-display text-base font-semibold text-zinc-200">
+                    Websites &amp; Portals
+                  </h3>
+                  <span className="text-xs tabular-nums text-zinc-500">
+                    {filteredProjects.filter((p) => p.category === 'websites').length} projects
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {filteredProjects
+                    .filter((p) => p.category === 'websites')
+                    .map((project) => (
                       <WorkCard
+                        key={project.id}
                         project={project}
                         onSelect={setActiveProject}
+                        aspectClass="aspect-[16/10]"
                       />
-                    </div>
-                  </div>
-                );
-              })}
+                    ))}
+                </div>
+              </div>
+
+              {/* Row 2: Social Posts & Digital Visiting Card */}
+              <div>
+                <div className="mb-4 flex items-baseline justify-between">
+                  <h3 className="font-display text-base font-semibold text-zinc-200">
+                    Social Posts &amp; Digital Cards
+                  </h3>
+                  <span className="text-xs tabular-nums text-zinc-500">
+                    {filteredProjects.filter((p) => p.category === 'social-posts').length} creatives
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 max-w-4xl">
+                  {filteredProjects
+                    .filter((p) => p.category === 'social-posts')
+                    .map((project) => (
+                      <WorkCard
+                        key={project.id}
+                        project={project}
+                        onSelect={setActiveProject}
+                        aspectClass="aspect-square"
+                      />
+                    ))}
+                </div>
+              </div>
             </div>
           ) : (
-            <div
-              className={`mt-10 grid grid-cols-1 gap-6 ${
-                activeFilter === 'websites'
-                  ? 'md:grid-cols-2'
-                  : 'md:grid-cols-2 lg:grid-cols-3'
-              }`}
-            >
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {filteredProjects.map((project) => (
                 <WorkCard
                   key={project.id}
                   project={project}
                   onSelect={setActiveProject}
+                  aspectClass={activeFilter === 'social-posts' ? 'aspect-square' : 'aspect-[16/10]'}
                 />
               ))}
             </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ExternalLink, Film, Play } from 'lucide-react';
+import { ArrowUpRight, Film, Play } from 'lucide-react';
 import { YouTubeVideoItem } from '../data/portfolioData';
 
 interface VideoShowcaseSectionProps {
@@ -27,7 +27,8 @@ function InlineYouTubePlayer({
     ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
     : `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
 
-  const embedSrc = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  // Inline YouTube embed with minimal chrome, playsinline, no external navigation link UI
+  const embedSrc = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
 
   if (isPlaying) {
     return (
@@ -47,7 +48,7 @@ function InlineYouTubePlayer({
     <button
       type="button"
       onClick={() => onPlay(video.id)}
-      aria-label={`Play ${video.title} video inline`}
+      aria-label={`Play ${video.title} inline`}
       className={`group relative block w-full overflow-hidden bg-[#121215] text-left cursor-pointer ${className}`}
     >
       {!thumbFailed ? (
@@ -66,9 +67,9 @@ function InlineYouTubePlayer({
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 to-[#0a0a0c] p-5 text-center">
-          <Film className="mb-2 h-7 w-7 text-[#F2B705]" />
-          <span className="font-display text-sm font-semibold text-zinc-200">{video.title}</span>
+        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 to-[#0a0a0c] p-4 text-center">
+          <Film className="mb-2 h-6 w-6 text-[#F2B705]" />
+          <span className="font-display text-xs font-semibold text-zinc-200">{video.title}</span>
         </div>
       )}
 
@@ -80,17 +81,17 @@ function InlineYouTubePlayer({
 
       {/* Centered Play Control */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#F2B705] text-[#050505] shadow-lg transition-transform duration-200 group-hover:scale-110">
-          <Play className="ml-0.5 h-6 w-6 fill-[#050505] text-[#050505]" />
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F2B705] text-[#050505] shadow-lg transition-transform duration-200 group-hover:scale-110">
+          <Play className="ml-0.5 h-4 w-4 fill-[#050505] text-[#050505]" />
         </span>
       </div>
 
-      {/* Quiet bottom label inside frame */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 sm:p-4">
-        <span className="text-[11px] font-medium text-zinc-100 drop-shadow-sm">
-          Tap to play here
+      {/* Bottom hint inside thumbnail */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 sm:p-3">
+        <span className="text-[10px] font-medium text-zinc-100 drop-shadow-sm">
+          Play inline
         </span>
-        <span className="text-[11px] tabular-nums text-zinc-300">{video.formatLabel}</span>
+        <span className="text-[10px] tabular-nums text-zinc-300">{video.formatLabel}</span>
       </div>
     </button>
   );
@@ -106,29 +107,29 @@ export default function VideoShowcaseSection({
   const shortVideos = videos.filter((v) => v.format === 'short');
 
   return (
-    <section id="videos" className="border-t border-zinc-800/80 bg-[#070709] py-20 lg:py-28">
+    <section id="videos" className="border-t border-zinc-800/80 bg-[#070709] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-5 border-b border-zinc-800/80 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-zinc-800/80 pb-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium tracking-wide text-zinc-400">
               Video Ads &amp; Reels
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-              Watch our video ads directly here.
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
+              Watch our video ads inline.
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Every YouTube video and Reel plays right inside the frame below—one click to preview, no leaving the page.
+          <p className="max-w-md text-xs leading-relaxed text-zinc-400 sm:text-sm">
+            Click play on any video below—it plays right here inside the website.
           </p>
         </div>
 
-        {/* Featured 16:9 Widescreen Video */}
+        {/* Featured 16:9 Widescreen Video (~30% more compact) */}
         {featuredWide && (
-          <div className="mt-10 overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0F0F11]">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-8 border-b border-zinc-800/80 lg:border-b-0 lg:border-r">
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border border-zinc-800/90 bg-[#0F0F11]">
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              <div className="md:col-span-7 border-b border-zinc-800/80 md:border-b-0 md:border-r">
                 <InlineYouTubePlayer
                   video={featuredWide}
                   isPlaying={playingVideoId === featuredWide.id}
@@ -137,66 +138,54 @@ export default function VideoShowcaseSection({
                 />
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4">
+              <div className="flex flex-col justify-between p-5 sm:p-6 md:col-span-5">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
+                  <div className="flex items-center gap-2 text-[11px] text-zinc-400">
                     <span className="text-[#F2B705]">Featured</span>
                     <span aria-hidden="true">·</span>
                     <span>{featuredWide.tag}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{featuredWide.formatLabel}</span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-zinc-100">
                     {featuredWide.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                    Widescreen promotional ad cut crafted for brand launches, YouTube campaigns, and business websites. Click play on the video to watch it directly in this player.
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                    Widescreen brand ad cut ready for websites, launches, and social campaigns. Plays directly in place.
                   </p>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-5">
                   <button
                     type="button"
                     onClick={() => onBookVideoAd(featuredWide.title)}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#F2B705] px-5 py-2.5 text-xs font-semibold text-[#050505] whitespace-nowrap transition-colors hover:bg-[#ffd033] cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#F2B705] px-4 py-2 text-xs font-semibold text-[#050505] whitespace-nowrap transition-colors hover:bg-[#ffd033] cursor-pointer"
                   >
                     <span>Book Similar Ad</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
-
-                  <a
-                    href={featuredWide.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-zinc-700 px-4 py-2.5 text-xs font-medium text-zinc-200 whitespace-nowrap transition-colors hover:border-zinc-500"
-                  >
-                    <span>Open on YouTube</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Shorts Grid — 9:16 Vertical Players */}
-        <div className="mt-12">
-          <div className="mb-6 flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-zinc-100">
+        {/* Portrait Shorts Grid — ~20% smaller cards (5 columns on desktop, max-w-6xl) */}
+        <div className="mt-10">
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <h3 className="font-display text-lg font-semibold tracking-tight text-zinc-100">
               Vertical Reels &amp; Short Ads
             </h3>
             <span className="text-xs tabular-nums text-zinc-400">
-              {shortVideos.length} videos · 9:16 Format
+              {shortVideos.length} videos · Inline play only
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {shortVideos.map((video, idx) => (
               <article
                 key={video.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0F0F11] transition-colors duration-200 hover:border-zinc-600"
+                className="flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-[#0F0F11] transition-colors duration-200 hover:border-zinc-600"
               >
                 <InlineYouTubePlayer
                   video={video}
@@ -205,38 +194,27 @@ export default function VideoShowcaseSection({
                   className="aspect-[9/16]"
                 />
 
-                <div className="flex flex-1 flex-col justify-between gap-3 border-t border-zinc-800/80 p-4">
+                <div className="flex flex-1 flex-col justify-between gap-2 border-t border-zinc-800/80 p-3">
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+                    <div className="flex items-center gap-1.5 text-[10px] text-zinc-400">
                       <span className="font-mono text-[#F2B705] tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="truncate">{video.tag}</span>
                     </div>
-                    <h4 className="mt-1 font-display text-sm font-semibold leading-snug text-zinc-100">
+                    <h4 className="mt-1 font-display text-xs font-semibold leading-snug text-zinc-100 line-clamp-2">
                       {video.title}
                     </h4>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-zinc-800/70 pt-3 text-[11px]">
-                    <button
-                      type="button"
-                      onClick={() => setPlayingVideoId(video.id)}
-                      className="font-medium text-[#F2B705] hover:underline cursor-pointer"
-                    >
-                      {playingVideoId === video.id ? 'Playing now' : 'Play inline'}
-                    </button>
-                    <a
-                      href={video.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-zinc-100"
-                    >
-                      <span>YouTube</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPlayingVideoId(video.id)}
+                    className="self-start text-[11px] font-medium text-[#F2B705] hover:underline cursor-pointer"
+                  >
+                    {playingVideoId === video.id ? 'Playing now' : 'Play video'}
+                  </button>
                 </div>
               </article>
             ))}
