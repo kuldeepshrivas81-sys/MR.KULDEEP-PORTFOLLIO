@@ -325,7 +325,7 @@ export default function VideoShowcaseSection({
 
         {/* Featured 16:9 Widescreen Video (~30% more compact) */}
         {featuredWide && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]">
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border-2 border-orange-500/80 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]">
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="md:col-span-7 border-b border-zinc-800/80 md:border-b-0 md:border-r">
                 <CleanInlinePlayer
@@ -380,13 +380,13 @@ export default function VideoShowcaseSection({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 min-[440px]:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {shortVideos.map((video) => (
               <article
                 key={video.id}
-                className="flex items-center justify-center overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#060608] py-2.5 px-2 transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]"
+                className="flex items-center justify-center overflow-hidden rounded-xl border-2 border-orange-500/80 bg-[#060608] p-2 transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]"
               >
-                <div className="h-[250px] sm:h-[265px] aspect-[9/16] overflow-hidden rounded-lg bg-black">
+                <div className="w-full max-w-[270px] sm:max-w-[290px] aspect-[9/16] overflow-hidden rounded-lg bg-black">
                   <CleanInlinePlayer
                     video={video}
                     isActive={playingVideoId === video.id}

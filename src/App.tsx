@@ -10,6 +10,7 @@ import WorkCard from './components/WorkCard';
 import ProjectLightbox from './components/ProjectLightbox';
 import VideoShowcaseSection from './components/VideoShowcaseSection';
 import AutoScrollControl from './components/AutoScrollControl';
+import InteractiveMarquee from './components/InteractiveMarquee';
 import ContactSection, { InquiryServiceOption } from './components/ContactSection';
 import {
   HERO_IMAGE,
@@ -152,7 +153,7 @@ export default function App() {
 
             {/* Right full-height visual container */}
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[220px] sm:min-h-[300px] overflow-hidden rounded-2xl border-2 border-zinc-800/90 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
+              <div className="relative h-full min-h-[220px] sm:min-h-[300px] overflow-hidden rounded-2xl border-2 border-orange-500/80 bg-[#0F0F11] aspect-[4/3] lg:aspect-auto transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705]">
                 {!heroImgFailed ? (
                   <>
                     <img
@@ -210,27 +211,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Subtle Marquee Section Divider */}
-        <div
-          aria-hidden="true"
-          className="overflow-hidden border-b border-zinc-800/80 bg-[#08080a] py-4 select-none"
-        >
-          <div className="marquee-track">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
-                {MARQUEE_PHRASES.map((phrase) => (
-                  <span
-                    key={`${dup}-${phrase}`}
-                    className="flex items-center gap-8 whitespace-nowrap font-serif text-base italic tracking-wide text-zinc-400"
-                  >
-                    <span>{phrase}</span>
-                    <span className="text-[#F2B705]">·</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Interactive Touch/Drag Marquee Section Divider */}
+        <InteractiveMarquee phrases={MARQUEE_PHRASES} />
 
         {/* Selected Work — Compact Filterable Showcase */}
         <section id="work" className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-22">

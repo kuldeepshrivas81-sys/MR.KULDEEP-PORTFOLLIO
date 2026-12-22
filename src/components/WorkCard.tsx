@@ -34,7 +34,7 @@ export default function WorkCard({
 
   return (
     <article
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705] ${
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-xl border-2 border-orange-500/80 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705] ${
         isWide ? 'md:col-span-2 md:row-span-2' : 'col-span-1'
       }`}
     >

@@ -72,11 +72,11 @@ export default function Navbar({ onStartProject }: NavbarProps) {
           : 'bg-[#141821] border-zinc-700/70 shadow-[0_4px_18px_rgba(0,0,0,0.3)]'
       }`}
     >
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2.5 px-3 py-1.5 sm:gap-4 sm:px-6 lg:px-10">
-        {/* Zone 1: Avatar + Kuldeep Shrivas + Owner subtitle inside orbiting outline */}
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-2.5 py-1.5 sm:gap-4 sm:px-6 lg:px-10">
+        {/* Zone 1: Avatar + Kuldeep Shrivas + Full Owner subtitle inside orbiting outline */}
         <a
           href="#top"
-          className="group flex min-w-0 items-center gap-2.5 sm:gap-3 shrink-0"
+          className="group flex min-w-0 items-center gap-2 sm:gap-3"
         >
           {!avatarFailed && (
             <span className="h-11 w-11 overflow-hidden rounded-full border-2 border-[#F2B705]/85 bg-zinc-900 shadow-sm shrink-0 transition-colors group-hover:border-[#F2B705] min-[400px]:h-12 min-[400px]:w-12 sm:h-14 sm:w-14">
@@ -90,15 +90,14 @@ export default function Navbar({ onStartProject }: NavbarProps) {
             </span>
           )}
 
-          <span className="orbit-ring inline-flex max-w-[180px] min-[400px]:max-w-[215px] sm:max-w-none shrink-0">
+          <span className="orbit-ring inline-flex min-w-0 shrink">
             <span className="relative z-10 flex flex-col justify-center rounded-[0.52rem] bg-[#141821] px-2.5 py-1 sm:px-3.5 sm:py-1.5">
               <span className="font-display text-sm font-semibold leading-tight tracking-tight text-zinc-100 whitespace-nowrap transition-colors group-hover:text-[#F2B705] sm:text-base">
                 {OWNER.brand}
               </span>
               <span className="mt-0.5 flex flex-col">
-                <span className="text-[9.5px] font-semibold leading-tight tracking-[0.02em] text-[#FFD65A] sm:text-[10.5px] whitespace-nowrap">
-                  <span className="sm:hidden">Owner · (SDM) Solvify Digital</span>
-                  <span className="hidden sm:inline">Owner of (SDM) Solvify Digital &amp; Marketing</span>
+                <span className="text-[9px] font-semibold leading-tight tracking-[0.01em] text-[#FFD65A] min-[420px]:text-[9.5px] sm:text-[10.5px] sm:whitespace-nowrap">
+                  Owner of (SDM) Solvify Digital &amp; Marketing
                 </span>
                 <span aria-hidden="true" className="owner-sweep-track">
                   <span className="owner-sweep-bar" />
