@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import WorkCard from './components/WorkCard';
 import ProjectLightbox from './components/ProjectLightbox';
 import VideoShowcaseSection from './components/VideoShowcaseSection';
+import AutoScrollControl from './components/AutoScrollControl';
 import ContactSection, { InquiryServiceOption } from './components/ContactSection';
 import {
   HERO_IMAGE,
@@ -544,6 +545,9 @@ export default function App() {
         currentIndex={activeIndex}
         totalCount={filteredProjects.length}
       />
+
+      {/* Smooth Auto-Scroll Controller */}
+      <AutoScrollControl suspended={Boolean(activeProject)} />
     </div>
   );
 }
