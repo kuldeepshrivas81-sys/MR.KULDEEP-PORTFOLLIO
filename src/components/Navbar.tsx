@@ -95,9 +95,14 @@ export default function Navbar({ onStartProject }: NavbarProps) {
               <span className="font-display text-sm font-semibold leading-tight tracking-tight text-zinc-100 whitespace-nowrap transition-colors group-hover:text-[#F2B705] sm:text-base">
                 {OWNER.brand}
               </span>
-              <span className="mt-0.5 text-[9.5px] font-medium leading-tight tracking-[0.01em] text-zinc-300 sm:text-[10px] whitespace-nowrap">
-                <span className="sm:hidden">Owner · (SDM) Solvify Digital</span>
-                <span className="hidden sm:inline">Owner of (SDM) Solvify Digital &amp; Marketing</span>
+              <span className="mt-0.5 flex flex-col">
+                <span className="text-[9.5px] font-semibold leading-tight tracking-[0.02em] text-[#FFD65A] sm:text-[10.5px] whitespace-nowrap">
+                  <span className="sm:hidden">Owner · (SDM) Solvify Digital</span>
+                  <span className="hidden sm:inline">Owner of (SDM) Solvify Digital &amp; Marketing</span>
+                </span>
+                <span aria-hidden="true" className="owner-sweep-track">
+                  <span className="owner-sweep-bar" />
+                </span>
               </span>
             </span>
           </span>
@@ -227,8 +232,11 @@ export default function Navbar({ onStartProject }: NavbarProps) {
       {mobileOpen && (
         <div className="border-t border-zinc-700 bg-[#141821] px-4 py-5 sm:px-6 lg:hidden">
           <div className="mb-3 border-b border-zinc-800 pb-3 sm:hidden">
-            <p className="text-[11px] font-medium text-zinc-300">
-              Owner of (SDM) Solvify Digital &amp; Marketing
+            <p className="inline-flex flex-col text-[11px] font-semibold text-[#FFD65A]">
+              <span>Owner of (SDM) Solvify Digital &amp; Marketing</span>
+              <span aria-hidden="true" className="owner-sweep-track">
+                <span className="owner-sweep-bar" />
+              </span>
             </p>
           </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2.5">

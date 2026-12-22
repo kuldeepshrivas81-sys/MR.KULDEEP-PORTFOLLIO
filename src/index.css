@@ -85,10 +85,42 @@
   pointer-events: none;
 }
 
+@keyframes sweep-x {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(185%);
+  }
+}
+
+.owner-sweep-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(242, 183, 5, 0.22);
+}
+
+.owner-sweep-bar {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #f2b705, #fff3a1, #f2b705, transparent);
+  animation: sweep-x 2.4s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .orbit-ring::before {
+  .orbit-ring::before,
+  .owner-sweep-bar {
     animation: none;
+  }
+  .owner-sweep-bar {
+    width: 100%;
   }
   html {
     scroll-behavior: auto;
