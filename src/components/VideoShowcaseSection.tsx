@@ -12,6 +12,7 @@ interface InlineYouTubePlayerProps {
   isPlaying: boolean;
   onPlay: (id: string) => void;
   className?: string;
+  imageFit?: 'cover' | 'contain';
 }
 
 function InlineYouTubePlayer({
@@ -19,6 +20,7 @@ function InlineYouTubePlayer({
   isPlaying,
   onPlay,
   className = '',
+  imageFit = 'contain',
 }: InlineYouTubePlayerProps) {
   const [thumbFallback, setThumbFallback] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
@@ -49,7 +51,7 @@ function InlineYouTubePlayer({
       type="button"
       onClick={() => onPlay(video.id)}
       aria-label={`Play ${video.title} inline`}
-      className={`group relative block w-full overflow-hidden bg-[#121215] text-left cursor-pointer ${className}`}
+      className={`group relative block w-full overflow-hidden bg-[#0a0a0c] text-left cursor-pointer ${className}`}
     >
       {!thumbFailed ? (
         <img
@@ -64,7 +66,9 @@ function InlineYouTubePlayer({
               setThumbFailed(true);
             }
           }}
-          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className={`h-full w-full ${
+            imageFit === 'contain' ? 'object-contain' : 'object-cover'
+          } object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-900 to-[#0a0a0c] p-4 text-center">
@@ -76,7 +80,7 @@ function InlineYouTubePlayer({
       {/* Subtle measured scrim for crisp play button contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 transition-colors duration-200 group-hover:bg-black/35"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/10 transition-colors duration-200 group-hover:bg-black/30"
       />
 
       {/* Centered Play Control */}
@@ -87,11 +91,10 @@ function InlineYouTubePlayer({
       </div>
 
       {/* Bottom hint inside thumbnail */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 sm:p-3">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2">
         <span className="text-[10px] font-medium text-zinc-100 drop-shadow-sm">
           Play inline
         </span>
-        <span className="text-[10px] tabular-nums text-zinc-300">{video.formatLabel}</span>
       </div>
     </button>
   );
@@ -135,6 +138,7 @@ export default function VideoShowcaseSection({
                   isPlaying={playingVideoId === featuredWide.id}
                   onPlay={setPlayingVideoId}
                   className="aspect-video"
+                  imageFit="contain"
                 />
               </div>
 
@@ -170,29 +174,35 @@ export default function VideoShowcaseSection({
           </div>
         )}
 
-        {/* Portrait Shorts Grid — ~20% smaller cards (5 columns on desktop, max-w-6xl) */}
+        {/* Vertical Reels & Short Ads — shorter fixed height while keeping FULL uncropped 9:16 video on all 4 sides */}
         <div className="mt-10">
           <div className="mb-5 flex items-baseline justify-between gap-4">
             <h3 className="font-display text-lg font-semibold tracking-tight text-zinc-100">
               Vertical Reels &amp; Short Ads
             </h3>
             <span className="text-xs tabular-nums text-zinc-400">
-              {shortVideos.length} videos · Inline play only
+              {shortVideos.length} videos · Full uncropped frame
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
             {shortVideos.map((video, idx) => (
               <article
                 key={video.id}
                 className="flex flex-col overflow-hidden rounded-xl border-2 border-zinc-800/90 bg-[#0F0F11] transition-all duration-150 hover:border-[#F2B705] hover:shadow-[0_0_0_1px_#F2B705,0_10px_28px_rgba(242,183,5,0.16)] active:border-[#F2B705] focus-within:border-[#F2B705]"
               >
-                <InlineYouTubePlayer
-                  video={video}
-                  isPlaying={playingVideoId === video.id}
-                  onPlay={setPlayingVideoId}
-                  className="aspect-[9/16]"
-                />
+                {/* Centered exact 9:16 player box at reduced height so ZERO side or top/bottom cuts off */}
+                <div className="flex items-center justify-center bg-[#060608] py-2.5 px-2">
+                  <div className="h-[250px] sm:h-[265px] aspect-[9/16] overflow-hidden rounded-lg">
+                    <InlineYouTubePlayer
+                      video={video}
+                      isPlaying={playingVideoId === video.id}
+                      onPlay={setPlayingVideoId}
+                      className="h-full w-full"
+                      imageFit="contain"
+                    />
+                  </div>
+                </div>
 
                 <div className="flex flex-1 flex-col justify-between gap-2 border-t border-zinc-800/80 p-3">
                   <div>

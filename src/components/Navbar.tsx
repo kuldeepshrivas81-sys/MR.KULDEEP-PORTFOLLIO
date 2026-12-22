@@ -13,18 +13,29 @@ const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
 ];
 
+const DIAL_RADIUS = 13;
+const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
+const TICK_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+
 export default function Navbar({ onStartProject }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [activeId, setActiveId] = useState<string>('work');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const y = window.scrollY;
+      setScrolled(y > 24);
 
-      // Update active menu highlight based on current scroll position
-      const scrollMarker = window.scrollY + 180;
+      // Exact 0..1 page scroll progress for the watch dial & hand
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      setScrollProgress(ratio);
+
+      // Active nav highlight based on scroll position
+      const scrollMarker = y + 180;
       let current = NAV_LINKS[0].id;
       for (const link of NAV_LINKS) {
         const el = document.getElementById(link.id);
@@ -37,7 +48,11 @@ export default function Navbar({ onStartProject }: NavbarProps) {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   const handleNavClick = (id: string) => {
@@ -45,22 +60,26 @@ export default function Navbar({ onStartProject }: NavbarProps) {
     setMobileOpen(false);
   };
 
+  const handAngle = scrollProgress * 360;
+  const dashOffset = DIAL_CIRCUMFERENCE * (1 - scrollProgress);
+  const pct = Math.round(scrollProgress * 100);
+
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 border-b ${
         scrolled || mobileOpen
-          ? 'bg-[#050505]/95 backdrop-blur-md border-b border-zinc-800/80'
-          : 'bg-[#050505]/80 border-b border-zinc-900'
+          ? 'bg-[#161a24]/95 backdrop-blur-md border-zinc-600/80 shadow-[0_6px_24px_rgba(0,0,0,0.45)]'
+          : 'bg-[#141821] border-zinc-700/70 shadow-[0_4px_18px_rgba(0,0,0,0.3)]'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:px-10">
-        {/* Zone 1: Brand avatar + wordmark */}
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        {/* Zone 1: Avatar + Kuldeep Shrivas with orbiting animated outline */}
         <a
           href="#top"
           className="group flex items-center gap-2.5 whitespace-nowrap shrink-0"
         >
           {!avatarFailed && (
-            <span className="h-9 w-9 overflow-hidden rounded-full border-2 border-[#F2B705]/75 bg-gradient-to-b from-zinc-800 to-zinc-950 shrink-0 transition-colors group-hover:border-[#F2B705]">
+            <span className="h-9 w-9 overflow-hidden rounded-full border-2 border-[#F2B705]/80 bg-zinc-900 shrink-0 transition-colors group-hover:border-[#F2B705]">
               <img
                 src={OWNER.avatarUrl}
                 alt={OWNER.fullName}
@@ -70,15 +89,18 @@ export default function Navbar({ onStartProject }: NavbarProps) {
               />
             </span>
           )}
-          <span className="font-display text-lg font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-[#F2B705]">
-            {OWNER.brand}
+
+          <span className="orbit-ring inline-flex shrink-0">
+            <span className="relative z-10 inline-flex items-center rounded-[0.52rem] bg-[#141821] px-3 py-1 font-display text-sm font-semibold tracking-tight text-zinc-100 sm:text-base transition-colors group-hover:text-[#F2B705]">
+              {OWNER.brand}
+            </span>
           </span>
         </a>
 
-        {/* Zone 2: 4 concise single-line nav links with crisp border highlight on selected/active menu */}
+        {/* Zone 2: 4 concise single-line nav links with bold border highlight on active/selected menu */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-3 text-sm font-medium"
+          className="hidden md:flex items-center gap-2 text-sm font-medium"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -90,8 +112,8 @@ export default function Navbar({ onStartProject }: NavbarProps) {
                 aria-current={isActive ? 'page' : undefined}
                 className={`rounded-lg border-2 px-3.5 py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'border-[#F2B705] bg-[#F2B705]/10 text-[#F2B705]'
-                    : 'border-transparent text-zinc-400 hover:border-zinc-700 hover:text-zinc-100'
+                    ? 'border-[#F2B705] bg-[#F2B705]/12 text-[#F2B705]'
+                    : 'border-transparent text-zinc-300 hover:border-zinc-500 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -100,8 +122,81 @@ export default function Navbar({ onStartProject }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
+        {/* Zone 3: Scroll Watch Dial + Primary Action */}
         <div className="flex items-center gap-3 shrink-0">
+          {/* Scroll-synced Watch Dial (hand rotates & ring fills as you scroll down) */}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            title={`Scroll progress ${pct}% — Click to scroll top`}
+            aria-label={`Page scroll progress ${pct} percent. Click to return to top.`}
+            className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0d1017] transition-transform duration-150 hover:scale-105 cursor-pointer shrink-0"
+          >
+            <svg
+              viewBox="0 0 34 34"
+              className="h-9 w-9"
+              aria-hidden="true"
+            >
+              {/* Soft expanding inner dial fill */}
+              <circle
+                cx="17"
+                cy="17"
+                r={Math.max(1.5, scrollProgress * 11)}
+                fill="#F2B705"
+                fillOpacity="0.16"
+              />
+              {/* Outer background track */}
+              <circle
+                cx="17"
+                cy="17"
+                r={DIAL_RADIUS}
+                fill="none"
+                stroke="#3f4656"
+                strokeWidth="2.5"
+              />
+              {/* Progress ring fill (starts at 12 o'clock) */}
+              <circle
+                cx="17"
+                cy="17"
+                r={DIAL_RADIUS}
+                fill="none"
+                stroke="#F2B705"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={DIAL_CIRCUMFERENCE}
+                strokeDashoffset={dashOffset}
+                transform="rotate(-90 17 17)"
+              />
+              {/* Subtle clock tick marks */}
+              {TICK_ANGLES.map((angle) => (
+                <line
+                  key={angle}
+                  x1="17"
+                  y1="6.3"
+                  x2="17"
+                  y2={angle % 90 === 0 ? '8.5' : '7.4'}
+                  stroke={angle <= handAngle ? '#F2B705' : '#525b70'}
+                  strokeWidth={angle % 90 === 0 ? '1.3' : '0.9'}
+                  strokeLinecap="round"
+                  transform={`rotate(${angle} 17 17)`}
+                />
+              ))}
+              {/* Rotating watch hand (kaanta) */}
+              <line
+                x1="17"
+                y1="17"
+                x2="17"
+                y2="8"
+                stroke="#F2B705"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                transform={`rotate(${handAngle} 17 17)`}
+              />
+              {/* Center pivot dot */}
+              <circle cx="17" cy="17" r="2" fill="#F2B705" />
+            </svg>
+          </button>
+
           <button
             type="button"
             onClick={onStartProject}
@@ -115,7 +210,7 @@ export default function Navbar({ onStartProject }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 text-zinc-200 md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-600 text-zinc-100 md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -124,7 +219,7 @@ export default function Navbar({ onStartProject }: NavbarProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-zinc-800 bg-[#050505] px-6 py-5 md:hidden">
+        <div className="border-t border-zinc-700 bg-[#141821] px-6 py-5 md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2.5">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
@@ -136,8 +231,8 @@ export default function Navbar({ onStartProject }: NavbarProps) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`rounded-lg border-2 px-4 py-2.5 text-base font-medium transition-colors ${
                     isActive
-                      ? 'border-[#F2B705] bg-[#F2B705]/10 text-[#F2B705]'
-                      : 'border-transparent text-zinc-200 hover:border-zinc-700 hover:text-zinc-100'
+                      ? 'border-[#F2B705] bg-[#F2B705]/12 text-[#F2B705]'
+                      : 'border-transparent text-zinc-200 hover:border-zinc-600 hover:text-white'
                   }`}
                 >
                   {link.label}

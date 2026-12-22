@@ -8,7 +8,7 @@ interface AutoScrollControlProps {
 
 const INITIAL_DELAY_MS = 3000;
 const INTERACTION_PAUSE_MS = 4000;
-const SCROLL_SPEED_PX_PER_SEC = 48;
+const SCROLL_SPEED_PX_PER_SEC = 20;
 
 export default function AutoScrollControl({ suspended = false }: AutoScrollControlProps) {
   const [userStopped, setUserStopped] = useState<boolean>(() => {
